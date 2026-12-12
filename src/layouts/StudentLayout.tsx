@@ -155,14 +155,19 @@ export default function StudentLayout() {
   );
 
   return (
-    <Box sx={{ display: "flex" }}>
+    <Box
+      sx={{
+        display: "flex",
+        bgcolor: "background.default",
+        minHeight: "100vh",
+      }}
+    >
       <AppBar
         position="fixed"
         sx={{
-          zIndex: theme.zIndex.drawer + 1,
-          backgroundColor: "white",
-          color: "#333",
-          boxShadow: "0 2px 10px rgba(0,0,0,0.05)",
+          display: "flex",
+          backgroundColor: theme.palette.background.paper,
+          color: theme.palette.text.primary,
         }}
       >
         <Toolbar sx={{ justifyContent: "space-between" }}>
@@ -309,7 +314,8 @@ export default function StudentLayout() {
           ml: { sm: `${drawerWidth}px` },
           width: { sm: `calc(100% - ${drawerWidth}px)` },
           mt: 8,
-          backgroundColor: "#f8f9fa",
+          backgroundColor: theme.palette.background.default,
+          color: theme.palette.text.primary,
           minHeight: "100vh",
         }}
       >

@@ -6,6 +6,14 @@ export interface AuthUser {
   name?: string;
   email: string;
   role: UserRole;
+  created_at?: string;
+  student_id?: number | null;
+  phone?: string;
+  course?: string;
+  gender?: string;
+  date_of_birth?: string;
+  address?: string;
+  profile_image?: string;
 }
 
 export interface LoginRequest {

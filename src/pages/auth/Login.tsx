@@ -232,10 +232,13 @@ export default function Login() {
   };
 
   return (
-    <Container component="main" maxWidth="sm">
+    <Container
+      component="main"
+      maxWidth="sm"
+      sx={{ bgcolor: "background.default", minHeight: "100vh" }}
+    >
       <Box
         sx={{
-          minHeight: "100vh",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -248,7 +251,11 @@ export default function Login() {
             p: { xs: 3, sm: 4 },
             width: "100%",
             borderRadius: 3,
-            background: "linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%)",
+            bgcolor: "background.paper",
+            backgroundImage: (theme) =>
+              theme.palette.mode === "dark"
+                ? "linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.08) 100%)"
+                : "linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%)",
           }}
         >
           {/* Header */}

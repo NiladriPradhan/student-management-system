@@ -50,7 +50,12 @@ export default function StudentAttendance() {
     };
   }, []);
 
-  if (loading) return <CircularProgress />;
+  if (loading)
+    return (
+      <Box sx={{ display: "flex", justifyContent: "center", py: 8 }}>
+        <CircularProgress />
+      </Box>
+    );
   if (error)
     return (
       <Box>
@@ -83,13 +88,11 @@ export default function StudentAttendance() {
     };
   });
 
-  const recent = attendance
-    .slice(0, 10)
-    .map((r) => ({
-      date: r.attendance_date,
-      status: r.status,
-      subject: (r as any).class_name || `Class ${r.class_id}`,
-    }));
+  const recent = attendance.slice(0, 10).map((r) => ({
+    date: r.attendance_date,
+    status: r.status,
+    subject: (r as any).class_name || `Class ${r.class_id}`,
+  }));
 
   const overallAttendance =
     attendanceData.reduce((acc, curr) => acc + curr.percentage, 0) /
@@ -157,7 +160,7 @@ export default function StudentAttendance() {
         <TableContainer>
           <Table>
             <TableHead>
-              <TableRow sx={{ bgcolor: "#f5f5f5" }}>
+              <TableRow sx={{ bgcolor: "action.hover" }}>
                 <TableCell>Subject</TableCell>
                 <TableCell align="center">Present</TableCell>
                 <TableCell align="center">Absent</TableCell>
@@ -204,7 +207,7 @@ export default function StudentAttendance() {
         <TableContainer>
           <Table>
             <TableHead>
-              <TableRow sx={{ bgcolor: "#f5f5f5" }}>
+              <TableRow sx={{ bgcolor: "action.hover" }}>
                 <TableCell>Date</TableCell>
                 <TableCell>Subject</TableCell>
                 <TableCell>Status</TableCell>

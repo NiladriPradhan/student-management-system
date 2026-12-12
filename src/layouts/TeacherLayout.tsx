@@ -169,8 +169,8 @@ export default function TeacherLayout() {
         position="fixed"
         sx={{
           zIndex: theme.zIndex.drawer + 1,
-          backgroundColor: "white",
-          color: "#333",
+          backgroundColor: theme.palette.background.paper,
+          color: theme.palette.text.primary,
           boxShadow: "0 2px 10px rgba(0,0,0,0.05)",
         }}
       >
@@ -343,7 +343,8 @@ export default function TeacherLayout() {
           ml: { sm: `${drawerWidth}px` },
           width: { sm: `calc(100% - ${drawerWidth}px)` },
           mt: 8,
-          backgroundColor: "#f8f9fa",
+          backgroundColor: theme.palette.background.default,
+          color: theme.palette.text.primary,
           minHeight: "100vh",
         }}
       >

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Outlet, useNavigate, useLocation } from "react-router-dom";
+import { Outlet, useNavigate, useLocation, Link } from "react-router-dom";
 import {
   Box,
   AppBar,
@@ -154,8 +154,8 @@ export default function AdminLayout() {
         position="fixed"
         sx={{
           zIndex: theme.zIndex.drawer + 1,
-          backgroundColor: "white",
-          color: "#333",
+          backgroundColor: theme.palette.background.paper,
+          color: theme.palette.text.primary,
           boxShadow: "0 2px 10px rgba(0,0,0,0.05)",
         }}
       >
@@ -246,12 +246,22 @@ export default function AdminLayout() {
             </MenuItem>
             <Divider />
             <MenuItem onClick={handleMenuClose}>
-              <PersonIcon fontSize="small" sx={{ mr: 1.5 }} />
-              Profile
+              <Link
+                to="/admin/profile"
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
+                <PersonIcon fontSize="small" sx={{ mr: 1.5 }} />
+                Profile
+              </Link>
             </MenuItem>
             <MenuItem onClick={handleMenuClose}>
-              <SettingsIcon fontSize="small" sx={{ mr: 1.5 }} />
-              Settings
+              <Link
+                to="/admin/settings"
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
+                <SettingsIcon fontSize="small" sx={{ mr: 1.5 }} />
+                Settings
+              </Link>
             </MenuItem>
             <Divider />
             <MenuItem onClick={handleLogout}>
@@ -301,7 +311,8 @@ export default function AdminLayout() {
           ml: { sm: `${drawerWidth}px` },
           width: { sm: `calc(100% - ${drawerWidth}px)` },
           mt: 8,
-          backgroundColor: "#f5f5f5",
+          backgroundColor: theme.palette.background.default,
+          color: theme.palette.text.primary,
           minHeight: "100vh",
         }}
       >

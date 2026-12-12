@@ -19,6 +19,24 @@ export const getProfile = async (): Promise<ApiResponse<AuthUser>> => {
   return response.data;
 };
 
+export const updateProfile = async (
+  payload: Partial<Pick<AuthUser, "name" | "email" | "phone" | "course" | "gender" | "date_of_birth" | "address">>,
+): Promise<ApiResponse<AuthUser>> => {
+  const response = await api.put<ApiResponse<AuthUser>>("/auth/profile", payload);
+  return response.data;
+};
+
+export const changePassword = async (
+  currentPassword: string,
+  newPassword: string,
+): Promise<ApiResponse<null>> => {
+  const response = await api.put<ApiResponse<null>>("/auth/password", {
+    currentPassword,
+    newPassword,
+  });
+  return response.data;
+};
+
 export const logoutUser = async (): Promise<void> => {
   try {
     await api.post("/auth/logout");
